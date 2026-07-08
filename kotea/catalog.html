@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&display=swap" rel="stylesheet">
+
+   <style>
+/* -------------------------- обнуление -------------------------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+}
+      body {
+        background-color: rgba(255, 255, 255, 0.9);
+        background-image: url('pic/pattern.jpg');
+        background-size: 300px 300px;
+        background-repeat:repeat;
+        background-attachment: scroll;
+        background-blend-mode: lighten;
+	    font-family: Arial, Helvetica, sans-serif;
+      }
+/* -------------------------- шапка -------------------------- */
+      .header {
+        background-color: #393F31;
+        padding: 15px 30px;
+        position: relative;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 10; 
+      }
+      .logo {
+        display: block;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: -20px;
+        z-index: 1;
+      }
+      .logo img {
+        display: block;
+        height: 291px;
+        width: 253px;
+      }
+/* -------------------------- скрытый чекбокс -------------------------- */
+      #menu-toggle {
+        display: none;
+      }
+/* -------------------------- шапка левая часть -------------------------- */
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex:1;
+      }
+      .burger-btn {
+        display: block;
+        cursor: pointer;
+        width: 90px;
+        height: 90px;
+        transition: opacity 0.3s ease;
+        z-index: 1001;
+        position: relative;
+      }
+      .burger-btn img {
+        width:100%;
+        height:100%;
+        object-fit: contain;
+        display: block;
+      }
+      .burger-btn:hover {
+        opacity: 0.6;
+      }
+/* -------------------------- шапка правая часть -------------------------- */
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        z-index: 1;
+      }
+/* -------------------------- поиск -------------------------- */
+      .search-box {
+        display:flex;
+        overflow: hidden;
+        align-items: center;
+        background-color: transparent;
+        border: 2px solid #7E7638;
+        border-radius: 30px;
+        padding: 6px 0px 6px 18px;
+        width: 400px;
+        height: 50px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      .search-box:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+      .search-box input {
+        background: none;
+        border: none;
+        outline: none;
+        flex: 1;       
+        min-width: 0;                
+        color: white;
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        padding: 6px 0;
+      }
+      .search-box input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 300;
+      }
+      .search-box input:focus {
+        width: 180px;
+      }
+      .search-btn {
+        background: #7E7638;
+        border: none;
+        cursor: pointer;
+        width: 50px; 
+        height: 50px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+        border-radius: 30px;
+      }
+      .search-btn:hover {
+        transform: scale(1.1);
+      }
+      .search-btn img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+        display: block;
+      }
+/* --------------------------сердечко и корзина -------------------------- */
+      .icon-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      .icon-btn:hover {
+        opacity: 0.7;
+      }
+      .icon-btn img {
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+/* -------------------------- каталог -------------------------- */
+      .catalog-page {
+        padding: 50px 20px 80px;
+        width: 100%;
+      }
+      .container {
+        max-width: 1700px;
+        margin: 0 auto;
+      }
+      .page-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 85px;
+        left: -50px;
+        position: relative;
+        font-weight: 400;
+        text-align: left;
+        margin-bottom: 10px;
+        color: #5B402B;
+        letter-spacing: -0.02em;
+      }
+      .catalog-divider {
+        width: 45%;
+        height: 3px;
+        position: relative;
+        left: -50px;
+        background: #5B402B;
+        margin-bottom: 50px;
+      }
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+      }
+      .product-card {
+        background: rgba(57, 63, 49, 0.7);
+        border: 2px solid #393F31;
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      }
+      .product-image {
+        width: 100%;
+        height: 280px;
+        background: #e8e8e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .product-info {
+        padding: 24px;
+      }
+      .product-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 400;
+        font-size: 36px;
+        text-align: center;
+        margin-bottom: 8px;
+        color: white;
+      }
+      .product-price {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 400;
+        font-size: 40px;
+        text-align: center;
+        color: white;
+        margin-bottom: 8px;
+      }
+      .product-rating {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .stars {
+        color: #FFD166;
+        font-size: 16px;
+        letter-spacing: 2px;
+      }
+      .reviews {
+        font-size: 14px;
+        color: #aaaaaa;
+      }
+      .product-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+      }
+      /* -------------------------- сердечко -------------------------- */
+      .heart-container {
+        position: relative;
+        width: 36px;
+        height: 36px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .heart-container img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+      }
+      .heart-base {
+        opacity: 1;
+        z-index: 1;
+      }
+      .heart-overlay {
+        opacity: 0;
+        z-index: 2;
+      }
+      .heart-container.hover .heart-overlay {
+        opacity: 1;
+      }
+      .heart-container.active .heart-overlay {
+        opacity: 1;
+      }
+      .heart-container.active.hover .heart-overlay {
+        opacity: 1;
+      }
+/* -------------------------- добавить в корзину -------------------------- */
+      .cart-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px 18px;
+        background: #7E7638;
+        border: 2px solid #E7D8C5;  
+        border-radius: 30px;
+        color: white;
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease, opacity 0.3s;
+        flex: 1;
+        min-width: 140px;
+        user-select: none;
+        position: relative;
+      }
+      .cart-btn:hover {
+        background: #4a5043;
+        transform: scale(1.02);
+      }
+      .cart-text {
+        transition: opacity 0.3s ease;
+      }
+      .cart-x {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        cursor: pointer;
+      }
+       .cart-btn.show-x {
+        background: #E7D8C5;
+        border-color: #7E7638;
+        color: #393F31;
+      }
+      .cart-btn.show-x .cart-x {
+        opacity: 1;
+      }
+/* -------------------------- подвал -------------------------- */
+      .footer {
+        background-color: #393F31;
+        color: white;
+        height: 350px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 30px 60px 2%;
+        width: 100%;
+      }
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 1;
+        gap: 30px;
+      }
+      .footer-logo {
+        flex-shrink: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      .footer-logo img {
+        height: 250px;
+        width: auto;
+        object-fit: contain;
+      }
+      .footer-right {
+        display: flex;
+        gap: 60px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .footer-col {
+        min-width: 140px;
+      }
+      .footer-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 600;
+        font-size: 22px;
+        margin-bottom: 20px;
+        color: #FFD166;
+        letter-spacing: 0.02em;
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-family: 'Open Sans', sans-serif;
+        font-size: 14px;
+        transition: color 0.3s ease, padding-left 0.3s ease;
+        display: inline-block;
+      }
+      .footer-links a:hover {
+        color: #FFD166;
+        padding-left: 5px;
+      }
+      .footer-social .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 5px;
+      }
+      .social-icons a {
+        display: inline-block;
+        transition: transform 0.3s ease;
+      }
+      .social-icons a:hover {
+        transform: scale(1.1);
+      }
+      .social-icons img {
+        display: block;
+        width: 35px;
+        height: 35px;
+        object-fit: contain;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+      }
+      .footer-bottom-links {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+      .footer-bottom-links a {
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        font-family: 'Open Sans', sans-serif;
+        font-size: 14px;
+        transition: color 0.3s ease;
+      }
+      .footer-bottom-links a:hover {
+        color: #FFD166;
+      }
+      .footer-copy {
+        font-family: 'Open Sans', sans-serif;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.5);
+        margin: 0;
+      }
+/* -------------------------- кнопка плавает -------------------------- */
+      .floating-contact {
+        position: fixed;
+        bottom: 30px;         
+        right: 30px;           
+        background: #5B402B;
+        color: white;
+        padding: 10px 10px;
+        border-radius: 50px;
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 700;
+        font-size: 30px;
+        text-decoration: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+      z-index: 999;
+      }
+      .floating-contact:hover {
+        background: #8B7235;
+        transform: scale(1.05);
+      }
+/* -------------------------- наверх кнопка -------------------------- */
+      #scrollTopBtn {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: rgba(57, 63, 49, 0.7);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 32px;
+        font-weight: 300;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+      }
+      #scrollTopBtn:hover {
+        background: #FFD166;
+        color: #393F31;
+        transform: scale(1.08);
+      }
+      #scrollTopBtn.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      /* -------------------------- АДАПТИВНЫЙ ДИЗАЙН -------------------------- */
+
+@media (max-width: 1200px) {
+    .container {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+    .products-grid {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 992px) {
+    /* ШАПКА */
+    .header {
+        height: 70px;
+        padding: 10px 20px;
+    }
+    .logo img {
+        height: 150px;
+        width: auto;
+    }
+    .burger-btn {
+        width: 50px;
+        height: 50px;
+    }
+    .search-box {
+        width: 200px;
+        height: 40px;
+        padding: 4px 4px 4px 12px;
+    }
+    .search-box input {
+        font-size: 16px;
+    }
+    .search-btn {
+        width: 40px;
+        height: 40px;
+    }
+    .search-btn img {
+        width: 18px;
+        height: 18px;
+    }
+    .icon-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* ЗАГОЛОВОК */
+    .page-title {
+        font-size: 60px;
+        left: -30px;
+    }
+    .catalog-divider {
+        width: 50%;
+        left: -30px;
+        margin-bottom: 30px;
+    }
+
+    /* КАРТОЧКИ */
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .product-image {
+        height: 200px;
+    }
+    .product-title {
+        font-size: 28px;
+    }
+    .product-price {
+        font-size: 32px;
+    }
+
+    /* ПОДВАЛ */
+    .footer {
+        height: auto;
+        padding: 30px 20px;
+    }
+    .footer-inner {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .footer-logo {
+        height: 120px;
+    }
+    .footer-logo img {
+        height: 100px;
+    }
+    .footer-right {
+        justify-content: center;
+        gap: 30px;
+    }
+    .footer-col {
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* ШАПКА */
+    .header {
+        height: 60px;
+        padding: 8px 15px;
+    }
+    .logo img {
+        height: 100px;
+    }
+    .search-box {
+        width: 140px;
+        padding: 2px 2px 2px 8px;
+        height: 34px;
+    }
+    .search-box input {
+        font-size: 14px;
+        padding: 4px 0;
+    }
+    .search-btn {
+        width: 30px;
+        height: 30px;
+    }
+    .search-btn img {
+        width: 14px;
+        height: 14px;
+    }
+    .icon-btn {
+        width: 30px;
+        height: 30px;
+    }
+    .header-right {
+        gap: 5px;
+    }
+
+    /* ЗАГОЛОВОК */
+    .page-title {
+        font-size: 40px;
+        left: -20px;
+    }
+    .catalog-divider {
+        width: 60%;
+        left: -20px;
+        margin-bottom: 25px;
+        height: 2px;
+    }
+
+    /* КАРТОЧКИ */
+    .catalog-page {
+        padding: 30px 15px 50px;
+    }
+    .products-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    .product-image {
+        height: 160px;
+    }
+    .product-info {
+        padding: 16px;
+    }
+    .product-title {
+        font-size: 20px;
+    }
+    .product-price {
+        font-size: 24px;
+    }
+    .product-rating {
+        gap: 5px;
+        font-size: 12px;
+    }
+    .stars {
+        font-size: 14px;
+    }
+    .reviews {
+        font-size: 12px;
+    }
+    .product-actions {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .cart-btn {
+        min-width: 100px;
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+    .heart-container {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* ПОДВАЛ */
+    .footer {
+        padding: 20px 15px;
+    }
+    .footer-inner {
+        gap: 20px;
+    }
+    .footer-logo {
+        height: 80px;
+    }
+    .footer-logo img {
+        height: 70px;
+    }
+    .footer-right {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+    .footer-col {
+        min-width: auto;
+    }
+    .footer-social .social-icons {
+        justify-content: center;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        padding-top: 15px;
+    }
+    .footer-bottom-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* ПЛАВАЮЩИЕ КНОПКИ */
+    .floating-contact {
+        bottom: 20px;
+        right: 20px;
+        font-size: 24px;
+        padding: 8px 10px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+    }
+    #scrollTopBtn {
+        bottom: 80px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .page-title {
+        font-size: 32px;
+        left: -10px;
+    }
+    .catalog-divider {
+        width: 70%;
+        left: -10px;
+        margin-bottom: 20px;
+    }
+    .product-image {
+        height: 220px;
+    }
+    .product-title {
+        font-size: 26px;
+    }
+    .product-price {
+        font-size: 30px;
+    }
+    .search-box {
+        width: 100px;
+    }
+    .search-box input {
+        font-size: 12px;
+    }
+    .header-right {
+        gap: 2px;
+    }
+    .icon-btn {
+        width: 24px;
+        height: 24px;
+    }
+    .floating-contact {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+        bottom: 15px;
+        right: 15px;
+    }
+    #scrollTopBtn {
+        bottom: 70px;
+        right: 15px;
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+    }
+}
+
+   </style>
+
+</head>
+
+<body>
+    <!-- =============== ШАПКА =============== -->
+    <header class="header">
+<!-- Меню -->
+    <div class="header-left">
+      <div class="burger-btn">
+        <img src="pic/menu.png">
+      </div>
+    </div>
+<!-- Лого -->
+        <a href="main.html" class="logo">
+          <img src="pic/logo-top.png">
+        </a>
+<!-- правая часть -->
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="Поиск...">
+        <button class="search-btn" aria-label="Поиск">
+          <img src="pic/search.png">
+        </button>
+      </div>
+        <a href="empty.html" class="icon-btn" aria-label="Понравилось">
+          <img src="pic/favs-white.png">
+        </a>
+        <a href="#" class="icon-btn" aria-label="Коризна">
+          <img src="pic/ticlet-white.png">
+        </a>
+    </div>
+    </header>
+<!-- =============== КАТАЛОГ =============== -->
+<section class="catalog-page">
+    <div class="container">
+        <h1 class="page-title">Каталог</h1>
+        <div class="catalog-divider"></div>
+        <div class="products-grid">
+            <!-- карточка товара 1 -->
+      <div class="product-card" data-product="1">
+        <div class="product-image">
+          <img src="pic/tea1.png" alt="Чай латте">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Чай латте, чёрный чай</h3>
+          <div class="product-price">30 BYN</div>
+          <div class="product-rating">
+            <span class="stars">★★★★★</span>
+            <span class="reviews">262 отзыва</span>
+          </div>
+          <div class="product-actions">
+            <div class="heart-container" data-active="false">
+              <img src="pic/heart.png" alt="Нравится" class="heart-base">
+              <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+            </div>
+            <div class="cart-btn" data-count="0">
+              <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+              <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- карточка товара 2 -->
+       <div class="product-card" data-product="2">
+        <div class="product-image">
+          <img src="pic/tea2.png" alt="Эрл Грей">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Чёрный чай Эрл Грей</h3>
+          <div class="product-price">28 BYN</div>
+          <div class="product-rating">
+            <span class="stars">★★★★★</span>
+            <span class="reviews">276 отзывов</span>
+          </div>
+          <div class="product-actions">
+            <div class="heart-container" data-active="false">
+              <img src="pic/heart.png" alt="Нравится" class="heart-base">
+              <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+            </div>
+            <div class="cart-btn" data-count="0">
+              <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+              <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+            </div>
+          </div>
+        </div>
+       </div>
+<!-- карточка товара 3 -->
+       <div class="product-card" data-product="3">
+        <div class="product-image">
+          <img src="pic/tea3.png" alt="Пралине Пуэр">
+       </div>
+       <div class="product-info">
+        <h3 class="product-title">Пралине Пуэр Чай</h3>
+        <div class="product-price">34 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">177 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+       </div>
+     </div>
+<!-- карточка товара 4 -->
+     <div class="product-card" data-product="4">
+      <div class="product-image">
+        <img src="pic/tea4.png" alt="Пакистанский чай">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Пакистанский чай</h3>
+        <div class="product-price">28 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★☆</span>
+          <span class="reviews">169 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div>
+<!-- карточка товара 5 -->
+     <div class="product-card" data-product="5">
+      <div class="product-image">
+        <img src="pic/tea5.png" alt="Пуэр ChocoNoir">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Пуэр ChocoNoir</h3>
+        <div class="product-price">37 BYN<p>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp</p></div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">191 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div>
+<!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div>
+<!-- карточка товара 7 -->
+     <div class="product-card" data-product="7">
+      <div class="product-image">
+        <img src="pic/tea7.png" alt="Vanilla Пуэр">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Vanilla Пуэр</h3>
+        <div class="product-price">35 BYN<p>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp</p></div>
+        <div class="product-rating">
+          <span class="stars">★★★★☆</span>
+          <span class="reviews">125 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div>
+<!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div>
+     
+
+
+<!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 8 -->
+     <div class="product-card" data-product="8">
+      <div class="product-image">
+        <img src="pic/tea8.png" alt="Зеленый чай Матча Грасия">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Зеленый чай Матча Грасия</h3>
+        <div class="product-price">33 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">157 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div>
+<!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div><!-- карточка товара 6 -->
+     <div class="product-card" data-product="6">
+      <div class="product-image">
+        <img src="pic/tea6.png" alt="Чай Пуэр с красной куркумой и латте">
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">Чай Пуэр с красной куркумой и латте</h3>
+        <div class="product-price">37 BYN</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="reviews">67 отзывов</span>
+        </div>
+        <div class="product-actions">
+          <div class="heart-container" data-active="false">
+            <img src="pic/heart.png" alt="Нравится" class="heart-base">
+            <img src="pic/heart.png" alt="Состояние" class="heart-overlay">
+          </div>
+          <div class="cart-btn" data-count="0">
+            <span class="cart-text">ДОБАВИТЬ В КОРЗИНУ</span>
+            <img src="pic/x-mark.png" alt="Удалить" class="cart-x">
+          </div>
+        </div>
+      </div>
+     </div>
+
+
+
+
+    </div>
+  </div>
+</section>
+<!-- =============== ПОДВАЛ =============== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <!-- логотип -->
+     <div class="footer-logo">
+      <img src="pic/logo.png" alt="Kotea">
+     </div>
+     <!-- колонки -->
+      <div class="footer-right">
+        <div class="footer-col">
+          <h3 class="footer-title">О нас</h3>
+          <ul class="footer-links">
+            <li><a href="empty.html">Блог</a></li>
+            <li><a href="empty.html">Откройте франшизу</a></li>
+            <li><a href="empty.html">Работайте с нами</a></li>
+            <li><a href="contact.html">Связаться с нами</a></li>
+            <li><a href="empty.html">Развитие</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-title">Помощь</h3>
+          <ul class="footer-links">
+            <li><a href="empty.html">Найти магазины</a></li>
+            <li><a href="empty.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-social">
+          <h3 class="footer-title">Мы в соцсетях</h3>
+          <div class="social-icons">
+            <a href="empty.html" aria-label="Instagram"><img src="pic/insta.png" alt="Instagram"></a>
+            <a href="empty.html" aria-label="Telegram"><img src="pic/vk.png" alt="VKontakte"></a>
+            <a href="empty.html" aria-label="YouTube"><img src="pic/fb.png" alt="Facebook"></a>
+            <a href="empty.html" aria-label="YouTube"><img src="pic/tg.png" alt="Telegram"></a>
+          </div>
+        </div>
+      </div>
+  </div>
+<!-- нижняя строка -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-links">
+      <a href="empty.html">Общие условия</a>
+      <a href="empty.html">Политика конфиденциальности</a>
+      <a href="empty.html">Cookies</a>
+    </div>
+    <p class="footer-copy">2026 © Kotea.by</p>
+  </div>
+</footer>
+<!-- =============== КНОПКА НАВЕРХ =============== -->
+ <div id="scrollTopBtn" title="Наверх">↑</div>
+ <!-- =============== КНОПКА СВЯЗЬ =============== -->
+ <a href="contact.html" class="floating-contact" aria-label="Связаться">💬</a>
+
+<!-- =============== =============== =============== =============== =============== =============== =============== =============== -->
+
+<script>
+ document.addEventListener('DOMContentLoaded', function() {
+// ---------- Сердечки ----------
+            document.querySelectorAll('.heart-container').forEach(container => {
+                const baseImg = container.querySelector('.heart-base');
+                const overlayImg = container.querySelector('.heart-overlay');
+                let isActive = false;
+                overlayImg.src = 'pic/heart.png';
+
+                const setState = (state) => {
+                    container.classList.remove('hover', 'active');
+                    switch (state) {
+                        case 'hover':
+                            container.classList.add('hover');
+                            overlayImg.src = 'pic/heart-c.png';
+                            break;
+                        case 'active':
+                            container.classList.add('active');
+                            overlayImg.src = 'pic/heart-a.png';
+                            break;
+                        case 'active-hover':
+                            container.classList.add('active', 'hover');
+                            overlayImg.src = 'pic/heart-x.png';
+                            break;
+                        default:
+                            overlayImg.src = 'pic/heart.png';
+                            break;
+                    }
+                };
+
+                container.addEventListener('mouseenter', () => {
+                    if (isActive) setState('active-hover');
+                    else setState('hover');
+                });
+                container.addEventListener('mouseleave', () => {
+                    if (isActive) setState('active');
+                    else setState('default');
+                });
+                container.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    isActive = !isActive;
+                    if (isActive) setState('active');
+                    else setState('default');
+                });
+            });
+
+            // ---------- Корзина ----------
+            document.querySelectorAll('.cart-btn').forEach(btn => {
+                const textSpan = btn.querySelector('.cart-text');
+                const xImg = btn.querySelector('.cart-x');
+                let count = 0;
+
+                const updateCart = () => {
+                    if (count === 0) {
+                        textSpan.textContent = 'ДОБАВИТЬ В КОРЗИНУ';
+                        btn.classList.remove('show-x');
+                    } else {
+                        textSpan.textContent = `В КОРЗИНЕ (${count})`;
+                        btn.classList.add('show-x');
+                    }
+                };
+
+                btn.addEventListener('click', (e) => {
+                    if (e.target === xImg) return;
+                    count++;
+                    updateCart();
+                });
+
+                xImg.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (count > 0) {
+                        count--;
+                        updateCart();
+                    }
+                });
+            });
+            // ---------- Кнопка "Наверх" ----------
+const scrollBtn = document.getElementById('scrollTopBtn');
+
+window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 300) {
+        scrollBtn.classList.add('show');
+    } else {
+        scrollBtn.classList.remove('show');
+    }
+});
+
+scrollBtn.addEventListener('click', function() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+
+});
+</script>
+
+</body>
+
+</html>

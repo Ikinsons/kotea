@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О Kotea</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&display=swap" rel="stylesheet">
+
+   <style>
+/* -------------------------- обнуление -------------------------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+}
+      body {
+        background-color: rgba(255, 255, 255, 0.9);
+        background-image: url('pic/pattern.jpg');
+        background-size: 300px 300px;
+        background-repeat:repeat;
+        background-attachment: scroll;
+        background-blend-mode: lighten;
+	    font-family: Arial, Helvetica, sans-serif;
+      }
+/* -------------------------- шапка -------------------------- */
+      .header {
+        background-color: #393F31;
+        padding: 15px 30px;
+        position: relative;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 10; 
+      }
+      .logo {
+        display: block;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: -20px;
+        z-index: 1;
+      }
+      .logo img {
+        display: block;
+        height: 291px;
+        width: 253px;
+      }
+/* -------------------------- скрытый чекбокс -------------------------- */
+      #menu-toggle {
+        display: none;
+      }
+/* -------------------------- шапка левая часть -------------------------- */
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex:1;
+      }
+      .burger-btn {
+        display: block;
+        cursor: pointer;
+        width: 90px;
+        height: 90px;
+        transition: opacity 0.3s ease;
+        z-index: 1001;
+        position: relative;
+      }
+      .burger-btn img {
+        width:100%;
+        height:100%;
+        object-fit: contain;
+        display: block;
+      }
+      .burger-btn:hover {
+        opacity: 0.6;
+      }
+/* -------------------------- шапка правая часть -------------------------- */
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        z-index: 1;
+      }
+/* -------------------------- поиск -------------------------- */
+      .search-box {
+        display:flex;
+        overflow: hidden;
+        align-items: center;
+        background-color: transparent;
+        border: 2px solid #7E7638;
+        border-radius: 30px;
+        padding: 6px 0px 6px 18px;
+        width: 400px;
+        height: 50px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      .search-box:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+      .search-box input {
+        background: none;
+        border: none;
+        outline: none;
+        flex: 1;       
+        min-width: 0;                
+        color: white;
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        padding: 6px 0;
+      }
+      .search-box input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 300;
+      }
+      .search-box input:focus {
+        width: 180px;
+      }
+      .search-btn {
+        background: #7E7638;
+        border: none;
+        cursor: pointer;
+        width: 50px; 
+        height: 50px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+        border-radius: 30px;
+      }
+      .search-btn:hover {
+        transform: scale(1.1);
+      }
+      .search-btn img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+        display: block;
+      }
+/* --------------------------сердечко и корзина -------------------------- */
+      .icon-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      .icon-btn:hover {
+        opacity: 0.7;
+      }
+      .icon-btn img {
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+/* -------------------------- о нас -------------------------- */
+      .about-page {
+        padding: 20px 20px 80px;
+        width: 100%;
+        position: relative;
+      }
+      .container {
+        max-width: 1700px;
+        margin: 0 auto;
+      }
+      .page-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 85px;
+        left: -50px;
+        position: relative;
+        font-weight: 400;
+        text-align: left;
+        margin-bottom: 10px;
+        color: #5B402B;
+        letter-spacing: -0.02em;
+      }
+      .about-divider {
+        width: 45%;
+        height: 3px;
+        position: relative;
+        left: -50px;
+        background: #5B402B;
+        margin-bottom: 50px;
+      }
+      .floating-image {
+        position: absolute;
+        right: 30px;
+        top: 50px;
+        z-index: 1;
+      }
+      .floating-image img {
+        width: 85%;
+        border-radius: 20px;
+        height: auto;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        display: block;
+      }
+/* -------------------------- блок герой -------------------------- */
+      .hero-about {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 60px;
+      }
+      .hero-about blockquote {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 48px;
+        font-weight: 400;
+        color: #5B402B;
+        max-width: 800px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .hero-about blockquote::before {
+        content: '“';
+        font-size: 72px;
+        color: #5B402B;
+        line-height: 0.8;
+        display: block;
+      }
+      .hero-about blockquote::after {
+        content: '”';
+        font-size: 72px;
+        color: #5B402B;
+        line-height: 0.8;
+        display: block;
+        text-align: right;
+      }
+/* -------------------------- блок философияя -------------------------- */
+      .philosophy {
+        margin-bottom: 60px;
+      }
+      .philosophy h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 56px;
+        font-weight: 400;
+        color: #5B402B;
+        margin-bottom: 20px;
+        letter-spacing: -0.02em;
+      }
+      .philosophy p {
+        font-family: 'Open Sans', sans-serif;
+        font-size: 20px;
+        line-height: 1.7;
+        color: #333;
+        max-width: 900px;
+      }
+/* -------------------------- блок путь чая -------------------------- */
+      .tea-path {
+        margin-bottom: 60px;
+      }
+      .tea-path h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 56px;
+        font-weight: 400;
+        color: #5B402B;
+        margin-bottom: 30px;
+        letter-spacing: -0.02em;
+      }
+      .path-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+      }
+      .step {
+        background: rgba(57, 63, 49, 0.1);
+        padding: 24px;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid #5B402B;
+      }
+      .step .number {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 48px;
+        font-weight: 700;
+        color: #5B402B;
+      }
+      .step h4 {
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 600;
+        font-size: 18px;
+        margin: 10px 0 6px;
+        color: #1F3D2D;
+      }
+      .step p {
+        font-family: 'Open Sans', sans-serif;
+        font-size: 14px;
+        color: #555;
+      }
+/* -------------------------- блок цифры -------------------------- */
+      .stats {
+        margin-bottom: 60px;
+      }
+      .stats h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 56px;
+        font-weight: 400;
+        color: #5B402B;
+        margin-bottom: 30px;
+        letter-spacing: -0.02em;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 30px;
+      }
+      .stat-item {
+        text-align: center;
+        background: rgba(57, 63, 49, 0.1);
+        padding: 24px;
+        border-radius: 16px;
+        border: 1px solid #5B402B;
+      }
+      .stat-item .number {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 56px;
+        font-weight: 700;
+        color: #5B402B;
+        display: block;
+      }
+      .stat-item .label {
+        font-family: 'Open Sans', sans-serif;
+        font-size: 16px;
+        color: #333;
+        margin-top: 6px;
+      }
+/* -------------------------- блок доверие -------------------------- */
+      .trust {
+        margin-bottom: 60px;
+      }
+      .trust h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 56px;
+        font-weight: 400;
+        color: #5B402B;
+        margin-bottom: 30px;
+        letter-spacing: -0.02em;
+      }
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+      }
+      .trust-item {
+        background: rgba(57, 63, 49, 0.1);
+        padding: 24px;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid #5B402B;
+        font-family: 'Open Sans', sans-serif;
+        font-size: 16px;
+        color: #1F3D2D;
+        font-weight: 600;
+      }
+      .trust-item .icon {
+        font-size: 40px;
+        display: block;
+        margin-bottom: 10px;
+      }
+/* -------------------------- приглашение -------------------------- */
+      .cta-about {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(57, 63, 49, 0.1);
+        border-radius: 16px;
+        border: 1px solid #5B402B;
+        margin-top: 20px;
+      }
+      .cta-about h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 48px;
+        font-weight: 400;
+        color: #5B402B;
+        margin-bottom: 16px;
+      }
+      .cta-about p {
+        font-family: 'Open Sans', sans-serif;
+        font-size: 18px;
+        color: #333;
+        margin-bottom: 24px;
+      }
+      .cta-btn {
+        display: inline-block;
+        padding: 14px 40px;
+        background: #5B402B;
+        color: white;
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+      }
+      .cta-btn:hover {
+        background: #8B7235;
+        transform: scale(1.03);
+      }
+/* -------------------------- подвал -------------------------- */
+      .footer {
+        background-color: #393F31;
+        color: white;
+        height: 350px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 30px 60px 2%;
+        width: 100%;
+      }
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 1;
+        gap: 30px;
+      }
+      .footer-logo {
+        flex-shrink: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      .footer-logo img {
+        height: 250px;
+        width: auto;
+        object-fit: contain;
+      }
+      .footer-right {
+        display: flex;
+        gap: 60px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .footer-col {
+        min-width: 140px;
+      }
+      .footer-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 600;
+        font-size: 22px;
+        margin-bottom: 20px;
+        color: #FFD166;
+        letter-spacing: 0.02em;
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-family: 'Open Sans', sans-serif;
+        font-size: 14px;
+        transition: color 0.3s ease, padding-left 0.3s ease;
+        display: inline-block;
+      }
+      .footer-links a:hover {
+        color: #FFD166;
+        padding-left: 5px;
+      }
+      .footer-social .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 5px;
+      }
+      .social-icons a {
+        display: inline-block;
+        transition: transform 0.3s ease;
+      }
+      .social-icons a:hover {
+        transform: scale(1.1);
+      }
+      .social-icons img {
+        display: block;
+        width: 35px;
+        height: 35px;
+        object-fit: contain;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+      }
+      .footer-bottom-links {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+      .footer-bottom-links a {
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        font-family: 'Open Sans', sans-serif;
+        font-size: 14px;
+        transition: color 0.3s ease;
+      }
+      .footer-bottom-links a:hover {
+        color: #FFD166;
+      }
+      .footer-copy {
+        font-family: 'Open Sans', sans-serif;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.5);
+        margin: 0;
+      }
+/* -------------------------- кнопка плавает -------------------------- */
+      .floating-contact {
+        position: fixed;
+        bottom: 30px;         
+        right: 30px;           
+        background: #5B402B;
+        color: white;
+        padding: 10px 10px;
+        border-radius: 50px;
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 700;
+        font-size: 30px;
+        text-decoration: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+      z-index: 999;
+      }
+      .floating-contact:hover {
+        background: #8B7235;
+        transform: scale(1.05);
+      }
+/* -------------------------- наверх кнопка -------------------------- */
+      #scrollTopBtn {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: rgba(57, 63, 49, 0.7);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 32px;
+        font-weight: 300;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+      }
+      #scrollTopBtn:hover {
+        background: #FFD166;
+        color: #393F31;
+        transform: scale(1.08);
+      }
+      #scrollTopBtn.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+/* -------------------------- АДАПТИВНЫЙ ДИЗАЙН -------------------------- */
+
+@media (max-width: 1200px) {
+    .container {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+    .page-title {
+        font-size: 70px;
+        left: -30px;
+    }
+    .about-divider {
+        width: 50%;
+        left: -30px;
+    }
+    .floating-image {
+        right: 20px;
+        width: 30%;
+    }
+    .floating-image img {
+        width: 100%;
+    }
+}
+
+@media (max-width: 992px) {
+    /* ШАПКА */
+    .header {
+        height: 70px;
+        padding: 10px 20px;
+    }
+    .logo img {
+        height: 150px;
+        width: auto;
+    }
+    .burger-btn {
+        width: 50px;
+        height: 50px;
+    }
+    .search-box {
+        width: 200px;
+        height: 40px;
+        padding: 4px 4px 4px 12px;
+    }
+    .search-box input {
+        font-size: 16px;
+    }
+    .search-btn {
+        width: 40px;
+        height: 40px;
+    }
+    .search-btn img {
+        width: 18px;
+        height: 18px;
+    }
+    .icon-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* ЗАГОЛОВОК */
+    .page-title {
+        font-size: 60px;
+        left: -20px;
+    }
+    .about-divider {
+        width: 55%;
+        left: -20px;
+        margin-bottom: 35px;
+    }
+    .floating-image {
+        right: 15px;
+        top: 80px;
+        width: 35%;
+    }
+
+    /* ГЕРОЙ */
+    .hero-about blockquote {
+        font-size: 38px;
+    }
+
+    /* ФИЛОСОФИЯ */
+    .philosophy h2,
+    .tea-path h2,
+    .stats h2,
+    .trust h2 {
+        font-size: 44px;
+    }
+    .philosophy p {
+        font-size: 18px;
+    }
+
+    /* СЕТКИ */
+    .path-steps,
+    .stats-grid,
+    .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    /* ПРИГЛАШЕНИЕ */
+    .cta-about h3 {
+        font-size: 36px;
+    }
+
+    /* ПОДВАЛ */
+    .footer {
+        height: auto;
+        padding: 30px 20px;
+    }
+    .footer-inner {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .footer-logo {
+        height: 120px;
+    }
+    .footer-logo img {
+        height: 100px;
+    }
+    .footer-right {
+        justify-content: center;
+        gap: 30px;
+    }
+    .footer-col {
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* ШАПКА */
+    .header {
+        height: 60px;
+        padding: 8px 15px;
+    }
+    .logo img {
+        height: 100px;
+    }
+    .search-box {
+        width: 140px;
+        padding: 2px 2px 2px 8px;
+        height: 34px;
+    }
+    .search-box input {
+        font-size: 14px;
+        padding: 4px 0;
+    }
+    .search-btn {
+        width: 30px;
+        height: 30px;
+    }
+    .search-btn img {
+        width: 14px;
+        height: 14px;
+    }
+    .icon-btn {
+        width: 30px;
+        height: 30px;
+    }
+    .header-right {
+        gap: 5px;
+    }
+
+    /* СТРАНИЦА */
+    .about-page {
+        padding: 15px 15px 60px;
+    }
+    .page-title {
+        font-size: 42px;
+        left: -15px;
+    }
+    .about-divider {
+        width: 60%;
+        left: -15px;
+        margin-bottom: 25px;
+        height: 2px;
+    }
+    .floating-image {
+        position: static;
+        text-align: center;
+        margin-bottom: 30px;
+        width: 100%;
+    }
+    .floating-image img {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    /* ГЕРОЙ */
+    .hero-about blockquote {
+        font-size: 30px;
+        max-width: 100%;
+    }
+    .hero-about blockquote::before,
+    .hero-about blockquote::after {
+        font-size: 48px;
+    }
+
+    /* ФИЛОСОФИЯ */
+    .philosophy h2,
+    .tea-path h2,
+    .stats h2,
+    .trust h2 {
+        font-size: 36px;
+    }
+    .philosophy p {
+        font-size: 16px;
+    }
+
+    /* СЕТКИ */
+    .path-steps,
+    .stats-grid,
+    .trust-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    .step {
+        padding: 16px;
+    }
+    .stat-item {
+        padding: 16px;
+    }
+
+    /* ПРИГЛАШЕНИЕ */
+    .cta-about h3 {
+        font-size: 30px;
+    }
+    .cta-about p {
+        font-size: 16px;
+    }
+    .cta-btn {
+        font-size: 16px;
+        padding: 12px 30px;
+    }
+
+    /* ПОДВАЛ */
+    .footer {
+        padding: 20px 15px;
+    }
+    .footer-inner {
+        gap: 20px;
+    }
+    .footer-logo {
+        height: 80px;
+    }
+    .footer-logo img {
+        height: 70px;
+    }
+    .footer-right {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+    .footer-col {
+        min-width: auto;
+    }
+    .footer-social .social-icons {
+        justify-content: center;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        padding-top: 15px;
+    }
+    .footer-bottom-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* ПЛАВАЮЩИЕ КНОПКИ */
+    .floating-contact {
+        bottom: 20px;
+        right: 20px;
+        font-size: 24px;
+        padding: 8px 10px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+    }
+    #scrollTopBtn {
+        bottom: 80px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 34px;
+        left: -10px;
+    }
+    .about-divider {
+        width: 70%;
+        left: -10px;
+        margin-bottom: 20px;
+    }
+    .floating-image img {
+        width: 90%;
+    }
+    .hero-about blockquote {
+        font-size: 24px;
+    }
+    .philosophy h2,
+    .tea-path h2,
+    .stats h2,
+    .trust h2 {
+        font-size: 28px;
+    }
+    .philosophy p {
+        font-size: 14px;
+    }
+    .path-steps,
+    .stats-grid,
+    .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .cta-about h3 {
+        font-size: 24px;
+    }
+    .cta-about p {
+        font-size: 14px;
+    }
+    .cta-btn {
+        font-size: 14px;
+        padding: 10px 24px;
+    }
+    .search-box {
+        width: 100px;
+    }
+    .search-box input {
+        font-size: 12px;
+    }
+    .header-right {
+        gap: 2px;
+    }
+    .icon-btn {
+        width: 24px;
+        height: 24px;
+    }
+    .floating-contact {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+        bottom: 15px;
+        right: 15px;
+    }
+    #scrollTopBtn {
+        bottom: 70px;
+        right: 15px;
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+    }
+}
+
+   </style>
+
+</head>
+
+<body>
+    <!-- =============== ШАПКА =============== -->
+    <header class="header">
+<!-- Меню -->
+    <div class="header-left">
+      <div class="burger-btn">
+        <img src="pic/menu.png">
+      </div>
+    </div>
+<!-- Лого -->
+        <a href="main.html" class="logo">
+          <img src="pic/logo-top.png">
+        </a>
+<!-- правая часть -->
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="Поиск...">
+        <button class="search-btn" aria-label="Поиск">
+          <img src="pic/search.png">
+        </button>
+      </div>
+        <a href="empty.html" class="icon-btn" aria-label="Понравилось">
+          <img src="pic/favs-white.png">
+        </a>
+        <a href="#" class="icon-btn" aria-label="Коризна">
+          <img src="pic/ticlet-white.png">
+        </a>
+    </div>
+    </header>
+<!-- =============== О НАС =============== -->
+<section class="about-page">
+    <div class="container">
+        <!-- заголовок -->
+         <h1 class="page-title">О нас</h1>
+         <div class="about-divider"></div>
+         <div class="floating-image">
+            <img src="pic/2.jpg" alt="Картинка">
+         </div>
+        <!-- герой -->
+         <div class="hero-about">
+            <blockquote>
+                Мы не просто продаём чай. Мы создаём моменты тепла и тишины в вашем дне.
+            </blockquote>
+         </div>
+        <!-- философия -->
+         <div class="philosophy">
+            <h2>Наша философия</h2>
+            <p>
+                    Мы верим, что чай — это не просто напиток. Это медитация, пауза в бесконечном потоке дел,
+                    способ почувствовать себя живым. Мы выбираем только те листья, которые прошли ручной сбор,
+                    ферментацию с любовью и хранение в идеальных условиях. Каждая чашка Kotea — это результат
+                    бережного отношения к традициям и природе.
+                </p>
+         </div>
+        <!-- путь -->
+         <div class="tea-path">
+            <h2>Как чай доходит до Вас</h2>
+            <div class="path-steps">
+                <div class="step">
+                    <span class="number">01</span>
+                    <h4>Сбор</h4>
+                    <p>Только молодые листья, собранные вручную на лучших плантациях.</p>
+                </div>
+                <div class="step">
+                    <span class="number">02</span>
+                    <h4>Ферментация</h4>
+                    <p>Традиционные методы, проверенные веками, без ускорителей.</p>
+                </div>
+                <div class="step">
+                    <span class="number">03</span>
+                    <h4>Контроль качества</h4>
+                    <p>Каждая партия проходит дегустацию и лабораторные тесты.</p>
+                </div>
+                <div class="step">
+                    <span class="number">04</span>
+                    <h4>Упаковка</h4>
+                    <p>Герметичная упаковка, которая сохраняет свежесть до самого заваривания.</p>
+                </div>
+            </div>
+         </div>
+        <!-- цифры -->
+         <div class="stats">
+            <h2>О чём говорят цифры</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="number">300+</span>
+                    <span class="label">сортов чая</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">15</span>
+                    <span class="label">стран-поставщиков</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">12 000+</span>
+                    <span class="label">счастливых клиентов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">7</span>
+                    <span class="label">лет на рынке</span>
+                </div>
+            </div>
+         </div>
+        <!-- доверие -->
+         <div class="trust">
+            <h2>Почему нам доверяют</h2>
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <span class="icon">🏅</span>Награда «Лучший чайный магазин 2024»
+                </div>
+                <div class="trust-item">
+                    <span class="icon">🌍</span>Прямые поставки от производителей
+                </div>
+                <div class="trust-item">
+                    <span class="icon">💬</span>98% положительных отзывов
+                </div>
+                <div class="trust-item">
+                    <span class="icon">♻️</span>Экологичная упаковка
+                </div>
+            </div>
+         </div>
+        <!-- приглашение -->
+         <div class="cta-about">
+            <h3>Готовы попробовать?</h3>
+            <p>Переходите в наш каталог и выбирайте свой идеальный чай.</p>
+            <a href="catalog.html" class="cta-btn">Перейти в каталог</a>
+         </div>
+    </div>
+</section>
+<!-- =============== ПОДВАЛ =============== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <!-- логотип -->
+     <div class="footer-logo">
+      <img src="pic/logo.png" alt="Kotea">
+     </div>
+     <!-- колонки -->
+      <div class="footer-right">
+        <div class="footer-col">
+          <h3 class="footer-title">О нас</h3>
+          <ul class="footer-links">
+            <li><a href="empty.html">Блог</a></li>
+            <li><a href="empty.html">Откройте франшизу</a></li>
+            <li><a href="empty.html">Работайте с нами</a></li>
+            <li><a href="contact.html">Связаться с нами</a></li>
+            <li><a href="empty.html">Развитие</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-title">Помощь</h3>
+          <ul class="footer-links">
+            <li><a href="empty.html">Найти магазины</a></li>
+            <li><a href="empty.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-social">
+          <h3 class="footer-title">Мы в соцсетях</h3>
+          <div class="social-icons">
+            <a href="empty.html" aria-label="Instagram"><img src="pic/insta.png" alt="Instagram"></a>
+            <a href="empty.html" aria-label="Telegram"><img src="pic/vk.png" alt="VKontakte"></a>
+            <a href="empty.html" aria-label="YouTube"><img src="pic/fb.png" alt="Facebook"></a>
+            <a href="empty.html" aria-label="YouTube"><img src="pic/tg.png" alt="Telegram"></a>
+          </div>
+        </div>
+      </div>
+  </div>
+<!-- нижняя строка -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-links">
+      <a href="empty.html">Общие условия</a>
+      <a href="empty.html">Политика конфиденциальности</a>
+      <a href="empty.html">Cookies</a>
+    </div>
+    <p class="footer-copy">2026 © Kotea.by</p>
+  </div>
+</footer>
+<!-- =============== КНОПКА НАВЕРХ =============== -->
+ <div id="scrollTopBtn" title="Наверх">↑</div>
+ <!-- =============== КНОПКА СВЯЗЬ =============== -->
+ <a href="contact.html" class="floating-contact" aria-label="Связаться">💬</a>
+
+<!-- =============== =============== =============== =============== =============== =============== =============== =============== -->
+
+ <script>
+ document.addEventListener('DOMContentLoaded', function() {
+            // ---------- Кнопка "Наверх" ----------
+const scrollBtn = document.getElementById('scrollTopBtn');
+
+window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 300) {
+        scrollBtn.classList.add('show');
+    } else {
+        scrollBtn.classList.remove('show');
+    }
+});
+
+scrollBtn.addEventListener('click', function() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+
+});
+</script>
+
+</body>
+
+</html>

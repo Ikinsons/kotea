@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Все страницы</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&display=swap" rel="stylesheet">
+
+   <style>
+/* -------------------------- обнуление -------------------------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+}
+      body {
+        background-color: rgba(255, 255, 255, 0.9);
+        background-image: url('pic/pattern.jpg');
+        background-size: 300px 300px;
+        background-repeat:repeat;
+        background-attachment: scroll;
+        background-blend-mode: lighten;
+	    font-family: Arial, Helvetica, sans-serif;
+      }
+/* -------------------------- шапка -------------------------- */
+      .header {
+        background-color: #393F31;
+        padding: 15px 30px;
+        position: relative;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 10; 
+      }
+      .logo {
+        display: block;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: -20px;
+        z-index: 1;
+      }
+      .logo img {
+        display: block;
+        height: 291px;
+        width: 253px;
+      }
+/* -------------------------- скрытый чекбокс -------------------------- */
+      #menu-toggle {
+        display: none;
+      }
+/* -------------------------- шапка левая часть -------------------------- */
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex:1;
+      }
+      .burger-btn {
+        display: block;
+        cursor: pointer;
+        width: 90px;
+        height: 90px;
+        transition: opacity 0.3s ease;
+        z-index: 1001;
+        position: relative;
+      }
+      .burger-btn img {
+        width:100%;
+        height:100%;
+        object-fit: contain;
+        display: block;
+      }
+      .burger-btn:hover {
+        opacity: 0.6;
+      }
+/* -------------------------- шапка правая часть -------------------------- */
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        z-index: 1;
+      }
+/* -------------------------- поиск -------------------------- */
+      .search-box {
+        display:flex;
+        overflow: hidden;
+        align-items: center;
+        background-color: transparent;
+        border: 2px solid #7E7638;
+        border-radius: 30px;
+        padding: 6px 0px 6px 18px;
+        width: 400px;
+        height: 50px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      .search-box:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+      .search-box input {
+        background: none;
+        border: none;
+        outline: none;
+        flex: 1;       
+        min-width: 0;                
+        color: white;
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        padding: 6px 0;
+      }
+      .search-box input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 300;
+      }
+      .search-box input:focus {
+        width: 180px;
+      }
+      .search-btn {
+        background: #7E7638;
+        border: none;
+        cursor: pointer;
+        width: 50px; 
+        height: 50px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+        border-radius: 30px;
+      }
+      .search-btn:hover {
+        transform: scale(1.1);
+      }
+      .search-btn img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+        display: block;
+      }
+/* --------------------------сердечко и корзина -------------------------- */
+      .icon-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      .icon-btn:hover {
+        opacity: 0.7;
+      }
+      .icon-btn img {
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+/* -------------------------- всякое -------------------------- */
+.page {
+        padding: 20px 20px 80px;
+        width: 100%;
+      }
+.container {
+        max-width: 1700px;
+        margin: 0 auto;
+      }
+.page-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 85px;
+        left: -50px;
+        position: relative;
+        font-weight: 400;
+        text-align: left;
+        margin-bottom: 10px;
+        color: #5B402B;
+        letter-spacing: -0.02em;
+    }
+.page-divider {
+        width: 45%;
+        height: 3px;
+        position: relative;
+        left: -50px;
+        background: #5B402B;
+        margin-bottom: 50px;
+    }
+.page p {
+        font-family: 'Open Sans', sans-serif;
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.7;
+        color: #333;
+        max-width: 1437px;
+    }
+
+/* -------------------------- подвал -------------------------- */
+      .footer {
+        background-color: #393F31;
+        color: white;
+        height: 350px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 30px 60px 2%;
+        width: 100%;
+      }
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 1;
+        gap: 30px;
+      }
+      .footer-logo {
+        flex-shrink: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      .footer-logo img {
+        height: 250px;
+        width: auto;
+        object-fit: contain;
+      }
+      .footer-right {
+        display: flex;
+        gap: 60px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .footer-col {
+        min-width: 140px;
+      }
+      .footer-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 600;
+        font-size: 22px;
+        margin-bottom: 20px;
+        color: #FFD166;
+        letter-spacing: 0.02em;
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-family: 'Open Sans', sans-serif;
+        font-size: 14px;
+        transition: color 0.3s ease, padding-left 0.3s ease;
+        display: inline-block;
+      }
+      .footer-links a:hover {
+        color: #FFD166;
+        padding-left: 5px;
+      }
+      .footer-social .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 5px;
+      }
+      .social-icons a {
+        display: inline-block;
+        transition: transform 0.3s ease;
+      }
+      .social-icons a:hover {
+        transform: scale(1.1);
+      }
+      .social-icons img {
+        display: block;
+        width: 35px;
+        height: 35px;
+        object-fit: contain;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+      }
+      .footer-bottom-links {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+      .footer-bottom-links a {
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        font-family: 'Open Sans', sans-serif;
+        font-size: 14px;
+        transition: color 0.3s ease;
+      }
+      .footer-bottom-links a:hover {
+        color: #FFD166;
+      }
+      .footer-copy {
+        font-family: 'Open Sans', sans-serif;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.5);
+        margin: 0;
+      }
+
+   </style>
+
+</head>
+
+<body>
+    <!-- =============== ШАПКА =============== -->
+    <header class="header">
+<!-- Меню -->
+    <div class="header-left">
+      <div class="burger-btn">
+        <img src="pic/menu.png">
+      </div>
+    </div>
+<!-- Лого -->
+        <a href="main.html" class="logo">
+          <img src="pic/logo-top.png">
+        </a>
+<!-- правая часть -->
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="Поиск...">
+        <button class="search-btn" aria-label="Поиск">
+          <img src="pic/search.png">
+        </button>
+      </div>
+        <a href="#" class="icon-btn" aria-label="Понравилось">
+          <img src="pic/favs-white.png">
+        </a>
+        <a href="#" class="icon-btn" aria-label="Коризна">
+          <img src="pic/ticlet-white.png">
+        </a>
+    </div>
+    </header>
+<!-- =============== бебебе =============== -->
+<section class="page">
+    <div class="container">
+        <h1 class="page-title">Все страницы</h1>
+        <div class="page-divider"></div>
+        <p><a href="empty.html">Главная страница (Стартовая страница)</a></p>
+        <p><a href="catalog.html">Каталог (Основная по заданной тематике)</a></p>
+        <p><a href="about.html">О компании (Об авторе)</a></p>
+        <p><a href="loyality.html">Программа лояльности</a></p>
+        <p><a href="contact.html">Связь (Форма с обратной связью)</a></p>
+        <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    </div>
+</section>
+<!-- =============== ПОДВАЛ =============== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <!-- логотип -->
+     <div class="footer-logo">
+      <img src="pic/logo.png" alt="Kotea">
+     </div>
+     <!-- колонки -->
+      <div class="footer-right">
+        <div class="footer-col">
+          <h3 class="footer-title">О нас</h3>
+          <ul class="footer-links">
+            <li><a href="#">Блог</a></li>
+            <li><a href="#">Откройте франшизу</a></li>
+            <li><a href="#">Работайте с нами</a></li>
+            <li><a href="contact.html">Связаться с нами</a></li>
+            <li><a href="#">Развитие</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-title">Помощь</h3>
+          <ul class="footer-links">
+            <li><a href="#">Найти магазины</a></li>
+            <li><a href="#">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-social">
+          <h3 class="footer-title">Мы в соцсетях</h3>
+          <div class="social-icons">
+            <a href="#" aria-label="Instagram"><img src="pic/insta.png" alt="Instagram"></a>
+            <a href="#" aria-label="Telegram"><img src="pic/vk.png" alt="VKontakte"></a>
+            <a href="#" aria-label="YouTube"><img src="pic/fb.png" alt="Facebook"></a>
+            <a href="#" aria-label="YouTube"><img src="pic/tg.png" alt="Telegram"></a>
+          </div>
+        </div>
+      </div>
+  </div>
+<!-- нижняя строка -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-links">
+      <a href="#">Общие условия</a>
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Cookies</a>
+    </div>
+    <p class="footer-copy">2026 © Kotea.by</p>
+  </div>
+</footer>
+
+</body>
+
+</html>
